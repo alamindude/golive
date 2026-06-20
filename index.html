@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live TV</title>
+
+<link rel="stylesheet" href="https://cdn.plyr.io/3.7.8/plyr.css" />
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<script src="https://cdn.plyr.io/3.7.8/plyr.polyfilled.js"></script>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:#000;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:sans-serif;
+}
+
+.player-container{
+width:100%;
+height:100vh;
+}
+
+video{
+width:100%;
+height:100%;
+object-fit:contain;
+}
+</style>
+</head>
+
+<body>
+
+<div class="player-container">
+<video id="player" playsinline controls autoplay></video>
+</div>
+
+<script>
+
+const video = document.getElementById('player');
+const source = '/api/stream';
+
+if(Hls.isSupported()){
+
+const hls = new Hls({
+enableWorker:true,
+lowLatencyMode:true
+});
+
+hls.loadSource(source);
+hls.attachMedia(video);
+
+hls.on(Hls.Events.MANIFEST_PARSED, function () {
+
+const levels = hls.levels;
+
+const quality = {
+default: levels.length - 1,
+options: levels.map((level,index)=>index),
+forced: true,
+onChange: (newQuality)=>{
+hls.currentLevel = newQuality;
+}
+};
+
+new Plyr(video,{
+autoplay:true,
+muted:false,
+quality
+});
+
+video.play();
+
+});
+
+}else if(video.canPlayType('application/vnd.apple.mpegurl')){
+video.src = source;
+
+new Plyr(video,{
+autoplay:true
+});
+}
+
+</script>
+
+</body>
+</html>
