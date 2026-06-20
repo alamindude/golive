@@ -1,0 +1,53 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+    background:#000;
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+}
+
+.player-container{
+    width:100%;
+    height:100vh;
+    position:relative;
+}
+
+video{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    background:#000;
+}
+
+/* Live Badge */
+
+.live-badge{
+    position:absolute;
+    top:15px;
+    left:15px;
+    background:red;
+    color:#fff;
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:14px;
+    font-weight:bold;
+    z-index:999;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    .live-badge{
+        font-size:12px;
+        padding:5px 10px;
+    }
+
+}
